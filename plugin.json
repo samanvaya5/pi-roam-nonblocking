@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "company.nonblocking",
-	"version": "0.1.0",
-	"title": "Non-blocking commands",
+	"name": "background",
+	"version": "0.2.0",
+	"title": "Background commands",
 	"description": "Runs a slow shell command without holding the agent's loop: it returns at once and the result arrives as a message when the command ends."
 }

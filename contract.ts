@@ -1,4 +1,4 @@
-// The shapes the Non-blocking commands tools answer (`company__nonblocking__*`), shared by the worker facet and any
+// The shapes the Background commands tools answer (`background__*`), shared by the worker facet and any
 // reader. Data only: every facet imports this file.
 
 import { arr, bool, int, nul, obj, oneOf, str, union } from "@earendil-works/pi-roam/v1";

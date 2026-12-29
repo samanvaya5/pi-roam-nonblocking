@@ -1,4 +1,4 @@
-// The jobs the Non-blocking commands tools keep: one JSON record and one log per job, on this machine under
+// The jobs the Background commands tools keep: one JSON record and one log per job, on this machine under
 // `~/.pi/roam-background/<conversation>/` (`PI_BACKGROUND_JOBS` overrides the folder). Plain Node: files only, so the
 // tools and the job task share them across worker restarts.
 

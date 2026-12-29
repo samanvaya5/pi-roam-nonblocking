@@ -1,6 +1,6 @@
 {
-	"name": "pi-roam-nonblocking",
-	"version": "0.1.0",
+	"name": "pi-roam-background",
+	"version": "0.2.0",
 	"description": "Runs a slow shell command without holding the agent's loop: it returns at once and the result arrives as a message when the command ends.",
 	"keywords": [
 		"pi-roam-plugin"

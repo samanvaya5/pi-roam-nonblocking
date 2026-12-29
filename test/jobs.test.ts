@@ -19,7 +19,7 @@ import {
 	writeJob,
 } from "../jobs.ts";
 
-const folder = mkdtempSync(path.join(tmpdir(), "nonblocking-test-"));
+const folder = mkdtempSync(path.join(tmpdir(), "background-test-"));
 process.env.PI_BACKGROUND_JOBS = folder;
 after(() => rmSync(folder, { recursive: true, force: true }));
 

@@ -1,4 +1,4 @@
-// The Non-blocking commands tools on a session's worker (`company__nonblocking__run`, `__list`, `__output`, `__stop`):
+// The Background commands tools on a session's worker (`background__run`, `__list`, `__output`, `__stop`):
 // one always-installed extension with a namespace of its own, given to every conversation of every session.
 //
 // `run` starts a Durable task in the calling conversation (a background task, so a Stop of the run does not take it
@@ -41,17 +41,17 @@ import {
 	tail,
 	writeJob,
 } from "./jobs.ts";
-import { nonblockingPlugin } from "./plugin.ts";
+import { backgroundPlugin } from "./plugin.ts";
 
 /** The tools' code-mode namespace: one line in every request's `codemode` section. */
-const NAMESPACE_NAME = "company__nonblocking";
+const NAMESPACE_NAME = "background";
 
 const RUN = `${NAMESPACE_NAME}__run`;
 const LIST = `${NAMESPACE_NAME}__list`;
 const OUTPUT = `${NAMESPACE_NAME}__output`;
 const STOP = `${NAMESPACE_NAME}__stop`;
 
-/** What every tool of the namespace needs, on demand (`api("company__nonblocking")`). */
+/** What every tool of the namespace needs, on demand (`api("background")`). */
 const INSTRUCTIONS =
 	`${RUN} starts a shell command in your working folder and answers at once with a job id: the command runs in the ` +
 	"background, your loop stays free, and a message arrives in this conversation when it ends (its exit code and the " +
@@ -82,7 +82,7 @@ export type JobResult = {
 };
 
 /** The message's author: the plugin itself, named. */
-const AUTHOR = { kind: "plugin", plugin: nonblockingPlugin.name, name: "Background job" } as const;
+const AUTHOR = { kind: "plugin", plugin: backgroundPlugin.name, name: "Background job" } as const;
 
 /**
  * One background command: a background Durable task of the conversation that started it. Its one phase runs the
@@ -90,7 +90,7 @@ const AUTHOR = { kind: "plugin", plugin: nonblockingPlugin.name, name: "Backgrou
  * message. A restart while it runs reruns the phase (the command runs again).
  */
 export const BackgroundRun = defineTask<JobInput, { phase: "run" }, JobResult>({
-	name: nonblockingPlugin.id("run"),
+	name: backgroundPlugin.id("run"),
 	version: 1,
 	initial: () => ({ phase: "run" }),
 	phases: {
@@ -200,11 +200,11 @@ export const BackgroundRun = defineTask<JobInput, { phase: "run" }, JobResult>({
 });
 
 export default defineFacet((host) => {
-	contribute(host, nonblockingPlugin.id("tools"), (part) => {
+	contribute(host, backgroundPlugin.id("tools"), (part) => {
 		const harness = part.registry(SessionHarness);
 		part.contribute(HarnessPlugins, [
 			defineExtension({
-				name: nonblockingPlugin.id("commands"),
+				name: backgroundPlugin.id("commands"),
 				namespace: NAMESPACE,
 				tasks: [BackgroundRun],
 				tools: [runTool(), listTool(), outputTool(), stopTool(harness)],

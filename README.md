@@ -1,6 +1,6 @@
-# Non-blocking commands
+# Background commands
 
-`company.nonblocking` — a Pi Roam plugin that lets an agent start a slow shell command **without holding its loop**:
+`background` — a Pi Roam plugin that lets an agent start a slow shell command **without holding its loop**:
 the tool call returns at once, the command runs in the background, and a message with its exit code and output arrives
 in the conversation when it ends.
 
@@ -9,19 +9,19 @@ one).
 
 ## What it adds
 
-One code-mode namespace, `company__nonblocking`, in every conversation of every session (a Kanbanestrator card's agent
+One code-mode namespace, `background`, in every conversation of every session (a Kanbanestrator card's agent
 and a board's orchestrator among them), plus one short prompt section that says when to reach for it:
 
 | Tool | Does |
 | --- | --- |
-| `company__nonblocking__run({ command, label?, timeout? })` | Starts `command` in a shell in the session's working folder (the shell `bash` uses). Answers `{ job, label }` at once. When the command ends, a message arrives in the same conversation: what it ran, its exit code (or timeout / stop), how long it took, and the last part of its output. |
-| `company__nonblocking__list()` | This conversation's jobs, newest first: `{ job, label, state, startedAt, endedAt, exitCode, error }`. `state` is `running`, `done`, `failed` or `stopped`. |
-| `company__nonblocking__output({ job, tail? })` | The last `tail` characters of a job's output so far (default 8,000), with its state, exit code and error. |
-| `company__nonblocking__stop({ job })` | Stops a running job: its command is killed and no message about it comes. |
+| `background__run({ command, label?, timeout? })` | Starts `command` in a shell in the session's working folder (the shell `bash` uses). Answers `{ job, label }` at once. When the command ends, a message arrives in the same conversation: what it ran, its exit code (or timeout / stop), how long it took, and the last part of its output. |
+| `background__list()` | This conversation's jobs, newest first: `{ job, label, state, startedAt, endedAt, exitCode, error }`. `state` is `running`, `done`, `failed` or `stopped`. |
+| `background__output({ job, tail? })` | The last `tail` characters of a job's output so far (default 8,000), with its state, exit code and error. |
+| `background__stop({ job })` | Stops a running job: its command is killed and no message about it comes. |
 
 ```ts
 // from a code-mode script
-const { job } = await tools.company__nonblocking__run({ command: "npm install --ignore-scripts", label: "install" });
+const { job } = await tools.background__run({ command: "npm install --ignore-scripts", label: "install" });
 // returns at once — keep working, or end your turn
 
 // … later, a message in the conversation:
@@ -51,7 +51,7 @@ const { job } = await tools.company__nonblocking__run({ command: "npm install --
 Into a running Pi Roam (1.12 or newer): **Add plugin** on the Plugins page with this repository's address, or
 
 ```sh
-pi-roam plugin install https://github.com/samanvaya5/pi-roam-nonblocking
+pi-roam plugin install https://github.com/samanvaya5/pi-roam-background
 ```
 
 It has no runtime dependencies beyond Pi Roam itself.
@@ -88,5 +88,5 @@ npm run check    # tsc, biome, pi-roam plugin check (needs Node >= 26.15.1)
 npm test         # the job records and message words, plain Node
 ```
 
-The plugin lives in `company/pi-plugins/company-nonblocking` of the company folder and is installed there as a folder
+The plugin lives in `company/pi-plugins/background` of the company folder and is installed there as a folder
 source of this Pi: edit, then `pi__control__plugins__apply`.
